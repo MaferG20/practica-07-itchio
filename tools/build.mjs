@@ -24,4 +24,7 @@ for (const f of await readdir('dist', { recursive: true })) { const s = await st
 console.log(`dist/: ${n} archivos, ${(bytes / 1024).toFixed(1)} KB`);
 await rm('build-p07.zip', { force: true });
 try { execSync('zip -qr ../build-p07.zip .', { cwd: 'dist' }); console.log('Creado build-p07.zip'); }
-catch { console.log('No hay "zip": comprime el CONTENIDO de dist/ (no la carpeta).'); }
+catch {
+  try { execSync('tar -a -cf ../build-p07.zip ' + (await readdir('dist')).map(f => '"' + f + '"').join(' '), { cwd: 'dist' }); console.log('Creado build-p07.zip'); }
+  catch { console.log('No hay "zip": comprime el CONTENIDO de dist/ (no la carpeta).'); }
+}

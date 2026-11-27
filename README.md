@@ -1,5 +1,8 @@
 # practica-07-itchio · Observatorio Global de Cultivos
 
+**Proyecto en itch.io:** https://maferg20.itch.io/observatorio-global-de-cultivos
+**Backend (Render + TiDB Cloud):** https://observatorio-p07.onrender.com/api/health
+
 Versión pública de la Práctica 06: frontend estático en itch.io, backend FlightPHP + MySQL en un hosting con HTTPS y modo demo de respaldo. La documentación original está en `README_P06.md`.
 
 ## 1. Datos del modo demo (con XAMPP encendido)
