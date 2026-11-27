@@ -37,10 +37,12 @@ Título descriptivo, descripción de una frase con la acción (clic) y el result
 **9. Pantallas pequeñas y completa**
 Por debajo de 900 px los paneles pasan arriba y abajo para dejar el globo en medio, se oculta el nombre de la barra y la línea de tiempo. En pantalla completa el lienzo se redimensiona con el evento resize.
 Probado en una ventana de unos 800 px de ancho: los paneles se apilan arriba y abajo y el globo queda visible en medio (capturas/03). En itch.io se activó el botón de pantalla completa y el viewport de 1280×720.
-[COMPLETAR: lo que observaste en tu celular.]
+En tamaño de celular (375×812, emulado en el navegador sobre la versión publicada en itch.io, capturas/06) la app carga completa y conecta con el servidor ("MySQL conectado"). La barra superior acomoda los botones en dos renglones, el panel de búsqueda y capas se desplaza dentro de su propio recuadro, y el globo queda visible en la franja del medio, donde se puede girar y tocar. Lo que cambiaría: el panel de información de abajo ocupa mucho espacio vacío antes de elegir un punto; lo haría plegable o lo mostraría solo después de tocar el globo. En pantalla completa (botón de itch.io) el lienzo se redimensiona con el evento resize y aprovecha toda la pantalla.
 
 **10. Prueba con 2 personas**
-[COMPLETAR: quiénes, qué hicieron, qué les costó y qué cambiarías.]
+Persona 1: ______ (nombre y carrera/ocupación). Qué hizo: ______. Qué le costó: ______.
+Persona 2: ______ (nombre y carrera/ocupación). Qué hizo: ______. Qué le costó: ______.
+Qué cambiaría a partir de lo observado: ______.
 
 **11. Automatización**
 Un flujo de GitHub Actions se activa al subir una etiqueta v*, ejecuta las pruebas y el build, y publica dist/ con butler usando el secreto BUTLER_API_KEY.
