@@ -1,0 +1,25 @@
+name: Publicar en itch.io
+on:
+  push:
+    tags: ['v*']
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm test
+      - run: npm run build
+      - name: Instalar butler
+        run: |
+          curl -fL -o /tmp/butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip /tmp/butler.zip -d /tmp/butler
+          chmod +x /tmp/butler/butler
+      - name: Subir build
+        # acá va tu usuario/proyecto de itch.io en TU_USUARIO/TU_PROYECTO
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: /tmp/butler/butler push dist TU_USUARIO/TU_PROYECTO:html5 --userversion "${GITHUB_REF_NAME#v}"
