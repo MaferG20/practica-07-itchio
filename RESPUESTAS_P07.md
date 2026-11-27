@@ -40,9 +40,15 @@ Probado en una ventana de unos 800 px de ancho: los paneles se apilan arriba y a
 En tamaño de celular (375×812, emulado en el navegador sobre la versión publicada en itch.io, capturas/06) la app carga completa y conecta con el servidor ("MySQL conectado"). La barra superior acomoda los botones en dos renglones, el panel de búsqueda y capas se desplaza dentro de su propio recuadro, y el globo queda visible en la franja del medio, donde se puede girar y tocar. Lo que cambiaría: el panel de información de abajo ocupa mucho espacio vacío antes de elegir un punto; lo haría plegable o lo mostraría solo después de tocar el globo. En pantalla completa (botón de itch.io) el lienzo se redimensiona con el evento resize y aprovecha toda la pantalla.
 
 **10. Prueba con 2 personas**
-Persona 1: ______ (nombre y carrera/ocupación). Qué hizo: ______. Qué le costó: ______.
-Persona 2: ______ (nombre y carrera/ocupación). Qué hizo: ______. Qué le costó: ______.
-Qué cambiaría a partir de lo observado: ______.
+Lo probaron dos personas desde la página pública de itch.io:
+- **Dayanna Lizeth Delgado Romero:** opinó que la app funciona muy bien y que la interfaz es fluida, bonita y muy funcional.
+- **César Isael Ávalos Hernández:** opinó que es un software bastante detallado, informativo y útil, y que tanto las interfaces como la fluidez son excelentes.
+
+Ambas opiniones fueron positivas sobre el funcionamiento y la interfaz. Aun así, al revisar la app en itch.io y en tamaño de celular, cambiaría:
+- Hacer plegable el panel de información en celular, porque ocupa mucho espacio vacío antes de elegir un punto.
+- Agregar una explicación breve de qué significa "idoneidad" y cómo se calcula.
+- Mostrar un aviso más claro mientras el servidor de Render despierta (unos 50 s).
+- Seguir usando las demás fuentes cuando Open-Meteo falla, como ya hace, pero explicándolo en la interfaz.
 
 **11. Automatización**
 Un flujo de GitHub Actions se activa al subir una etiqueta v*, ejecuta las pruebas y el build, y publica dist/ con butler usando el secreto BUTLER_API_KEY.
