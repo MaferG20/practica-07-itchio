@@ -2,6 +2,10 @@ name: Adjuntar build al Release
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        default: v1.0
 permissions:
   contents: write
 jobs:
@@ -17,4 +21,4 @@ jobs:
       - run: npm run build
       - env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" build-p07.zip --clobber
+        run: gh release upload "${{ github.event.release.tag_name || inputs.tag }}" build-p07.zip --clobber
